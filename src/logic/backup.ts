@@ -26,6 +26,7 @@ const shapes: Record<string, Check> = {
     id, name: id, description: str, category: str, createdAt: isDateKey, countsAsRecovery: oneOf(true, false),
     versions: arr(obj({ from: isDateKey, frequency: oneOf('daily', 'weekly'), kind: oneOf('number', 'check'), target: pos, unit: str, active: oneOf(true, false), measure: oneOf('sessions', 'minutes', 'km') }), 1),
   })),
+  tasks: opt(arr(obj({ id, title: id, icon: str, time: (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v), duration: opt(pos), date: isDateKey, until: opt(isDateKey), repeat: oneOf('none', 'daily', 'weekly'), done: arr(isDateKey) }))),
   records: arr(obj({ habitId: id, date: isDateKey, value: num })),
   restMarks: arr(isDateKey),
   measurements: arr(obj({ id, date: isDateKey, kg: pos })),

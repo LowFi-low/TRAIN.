@@ -30,6 +30,13 @@ export interface Measurement { id: string; date: DateKey; kg: number }
 export type SourceKey = ActivityType | 'Bodyweight';
 export type Mapping = Partial<Record<SourceKey, string>>;
 
+export type Repeat = 'none' | 'daily' | 'weekly';
+export interface Task {
+  id: string; title: string; icon: string; time: string; duration?: number;
+  /** First day it appears; `until` ends a series. */
+  date: DateKey; until?: DateKey; repeat: Repeat; done: DateKey[];
+}
+
 export interface AppData {
   version: 1;
   startDate: DateKey;
@@ -43,5 +50,6 @@ export interface AppData {
   weeklyTargets: { from: DateKey; value: number }[];
   startWeight: number;
   targetWeight: number;
+  tasks?: Task[];
   lastExport?: DateKey;
 }

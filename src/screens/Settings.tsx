@@ -46,7 +46,7 @@ export function Settings({ manageHabits }: { manageHabits: () => void }) {
     try { res = parseBackup(await f.text()); } catch { return setMessage({ text: 'Die Datei konnte nicht gelesen werden.', error: true }); }
     if (!res.ok) return setMessage({ text: res.error, error: true });
     const next: AppData = localize(res.data);
-    const count = (d: AppData) => `${d.sessions.length} Aktivitäten, ${d.habits.length} Gewohnheiten, ${d.measurements.length} Gewichtseinträge`;
+    const count = (d: AppData) => `${d.sessions.length} Aktivitäten, ${d.habits.length} Gewohnheiten, ${d.measurements.length} Gewichtseinträge, ${d.tasks?.length ?? 0} Planaufgaben`;
     confirm({
       title: 'Daten ersetzen?',
       body: `Das Backup enthält ${count(next)}. Es ersetzt die jetzigen Daten (${count(data)}). Exportiere vorher, wenn du diese behalten willst.`,
@@ -55,7 +55,7 @@ export function Settings({ manageHabits }: { manageHabits: () => void }) {
     });
   }
   const reset = () => confirm({
-    title: 'Alles zurücksetzen?', body: 'Alle Aktivitäten, Gewohnheiten, Messungen und Einstellungen auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen. Im Zweifel vorher ein Backup exportieren.', confirm: 'Alles löschen',
+    title: 'Alles zurücksetzen?', body: 'Alle Aktivitäten, Planaufgaben, Gewohnheiten, Messungen und Einstellungen auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen. Im Zweifel vorher ein Backup exportieren.', confirm: 'Alles löschen',
     run: () => { clearDraft(); update(() => defaultData(today)); setMessage({ text: 'Die App wurde zurückgesetzt.' }); },
   });
   const setMap = (key: SourceKey, id: string) => update((d) => {

@@ -1,3 +1,5 @@
+import { occursOn, removeFrom, saveTask, tasksOn, toggleDone } from './plan';
+import type { Task } from './types';
 import { describe, expect, it } from 'vitest';
 import { addDays, toKey, fromKey, weekStart } from './dates';
 import { classifier, dayMarker, defaultCategory, restStatus, weekSummary } from './days';
@@ -111,4 +113,21 @@ describe('calendar dots and German input', () => {
     expect(dayMarker(putRecord(d, 'h-mobility', day(1), 10), day(3))(day(1))).toBe('both');
   });
   it('reads German numbers', () => expect(['8.000', '22,5', '22.5', '1.250,5', '0.125'].map(parseNum)).toEqual([8000, 22.5, 22.5, 1250.5, 0.125]));
+});
+
+describe('day plan', () => {
+  const task: Task = { id: 't', title: 'Lesen', icon: 'read', time: '20:00', date: day(0), repeat: 'daily', done: [] };
+  it('repeats, is ticked per day, and keeps the past on edit and delete', () => {
+    let d = saveTask(data(), task, day(0), () => 'x');
+    d = toggleDone(d, 't', day(1));
+    expect(tasksOn(d, day(1))[0].done).toContain(day(1));
+    const edited = saveTask(d, { ...task, time: '21:00' }, day(3), () => 'u');
+    expect([tasksOn(edited, day(1))[0].time, tasksOn(edited, day(3))[0].time, tasksOn(edited, day(3)).length]).toEqual(['20:00', '21:00', 1]);
+    const gone = removeFrom(d, 't', day(3));
+    expect([tasksOn(gone, day(2)).length, tasksOn(gone, day(3)).length]).toEqual([1, 0]);
+    expect(parseBackup(JSON.stringify(gone)).ok).toBe(true);
+  });
+  it('weekly and one-off tasks', () => {
+    expect([occursOn({ ...task, repeat: 'weekly' }, day(7)), occursOn({ ...task, repeat: 'weekly' }, day(1)), occursOn({ ...task, repeat: 'none' }, day(1))]).toEqual([true, false, false]);
+  });
 });
