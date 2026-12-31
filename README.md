@@ -12,7 +12,7 @@ Die Daten liegen nur auf diesem Gerät: ab und zu unter Einstellungen ein Backup
 Updates immer an **dieselbe Adresse** hochladen, dann bleiben die Daten erhalten.
 
 ## Kalender
-Schwarz = Training, Orange = Mobility / Flexibilität / aktive Erholung, halb und halb = beides,
+Schwarz = Training, Grün = Mobility / Flexibilität / aktive Erholung, halb und halb = beides,
 grau = kompletter Restday, nur Umriss = nichts erfasst bzw. Zukunft.
 
 ## Entwickeln
