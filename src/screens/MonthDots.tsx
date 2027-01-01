@@ -5,7 +5,7 @@ import { IconButton } from '../ui/components';
 import { dayMarker, MARK_LABEL, type DayMark } from '../logic/days';
 import { addDays, fmt, fmtLong, fromKey, toKey, weekDays } from '../logic/dates';
 
-const FILL: Record<DayMark, string> = { training: 'bg-train', active: 'bg-move', both: 'dot-both', complete: 'bg-rest', open: 'border border-rest/70' };
+const FILL: Record<DayMark, string> = { training: 'bg-train', active: 'bg-move', sick: 'bg-sick', both: 'dot-both', complete: 'bg-rest', open: 'border border-rest/70' };
 
 export function DateHero({ message }: { message: string }) {
   const { today } = useStore();
@@ -50,7 +50,7 @@ export function MonthDots({ onDay }: { onDay: (d: string) => void }) {
         ) : <span key={i} />)}
       </div>
       <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted">
-        {([['training', 'Training'], ['active', 'Mobility / Aktiv'], ['both', 'Beides'], ['complete', 'Ruhe']] as const).map(([k, label]) => (
+        {([['training', 'Training'], ['active', 'Mobility / Aktiv'], ['both', 'Beides'], ['sick', 'Krank'], ['complete', 'Ruhe']] as const).map(([k, label]) => (
           <li key={k} className="flex items-center gap-1.5"><span className={`size-3 rounded-full ${FILL[k]}`} />{label}</li>
         ))}
       </ul>

@@ -28,8 +28,8 @@ export function SessionRow({ s, onClick, showDate }: { s: Session; onClick: () =
   );
 }
 
-export const DOT: Record<DayType, string> = { training: 'bg-train', active: 'bg-move', complete: 'bg-rest', open: 'border border-dashed border-rest' };
-const SHORT: Record<DayType, string> = { training: 'Training', active: 'Aktiv', complete: 'Ruhe', open: '' };
+export const DOT: Record<DayType, string> = { training: 'bg-train', active: 'bg-move', sick: 'bg-sick', complete: 'bg-rest', open: 'border border-dashed border-rest' };
+const SHORT: Record<DayType, string> = { training: 'Training', active: 'Aktiv', sick: 'Krank', complete: 'Ruhe', open: '' };
 
 export function WeekStrip({ date, onDay }: { date: string; onDay: (d: string) => void }) {
   const { data, today } = useStore();
@@ -47,7 +47,7 @@ export function WeekStrip({ date, onDay }: { date: string; onDay: (d: string) =>
               aria-label={`${fmtLong(date)}: ${MARK_LABEL[mark(date)]}${acts.length ? `, ${acts.map((s) => TYPE_LABEL[s.type]).join(', ')}` : ''}`}
               className={`flex min-w-0 flex-col items-center gap-1.5 rounded-xl py-2 disabled:!opacity-50 ${date === today ? 'bg-tile' : ''}`}>
               <span className="text-[11px] text-muted">{fmt(date, { weekday: 'short' })}</span>
-              <span className={`grid size-8 place-items-center rounded-full ${mark(date) === 'both' ? 'dot-both text-white' : type === 'training' ? 'bg-train text-white' : type === 'active' ? 'bg-move text-white' : type === 'complete' ? 'bg-rest/45' : 'border border-dashed border-rest'}`}>
+              <span className={`grid size-8 place-items-center rounded-full ${mark(date) === 'both' ? 'dot-both text-white' : type === 'training' ? 'bg-train text-white' : type === 'active' ? 'bg-move text-white' : type === 'sick' ? 'bg-sick text-white' : type === 'complete' ? 'bg-rest/45' : 'border border-dashed border-rest'}`}>
                 {Icon ? <Icon size={16} strokeWidth={1.75} /> : <span className="text-[12px]">{Number(date.slice(8))}</span>}
               </span>
               <span className="h-3.5 text-[10px] leading-3.5 text-muted">{SHORT[type]}</span>

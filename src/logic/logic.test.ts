@@ -2,7 +2,7 @@ import { occursOn, removeFrom, saveTask, tasksOn, toggleDone } from './plan';
 import type { Task } from './types';
 import { describe, expect, it } from 'vitest';
 import { addDays, toKey, fromKey, weekStart } from './dates';
-import { classifier, dayMarker, defaultCategory, restStatus, weekSummary } from './days';
+import { classifier, dayMarker, defaultCategory, restStatus, setDayMark, weekSummary } from './days';
 import { defaultData } from './defaults';
 import { progress, setTotal, withVersion, versionAt, putRecord } from './habits';
 import { parseBackup } from './backup';
@@ -129,5 +129,18 @@ describe('day plan', () => {
   });
   it('weekly and one-off tasks', () => {
     expect([occursOn({ ...task, repeat: 'weekly' }, day(7)), occursOn({ ...task, repeat: 'weekly' }, day(1)), occursOn({ ...task, repeat: 'none' }, day(1))]).toEqual([true, false, false]);
+  });
+});
+
+describe('sick days', () => {
+  it('are not rest days, stop the reminder and break the run', () => {
+    let d = data([s(0, 'Running')]);
+    expect(restStatus(d, day(3)).remind).toBe(true);
+    d = setDayMark(d, day(3), 'sick');
+    expect(restStatus(d, day(3))).toMatchObject({ remind: false, consecutive: 0 });
+    expect(restStatus(d, day(5)).remind).toBe(false);
+    expect(weekSummary(d, day(3), day(3))).toMatchObject({ sick: 1, complete: 2, done: 1 });
+    expect(parseBackup(JSON.stringify(d)).ok).toBe(true);
+    expect(classifier(setDayMark(d, day(3), null), day(4))(day(3))).toBe('complete');
   });
 });

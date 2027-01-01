@@ -3,7 +3,7 @@ import { useStore } from '../state/store';
 import { Timeline } from './Timeline';
 import { DateHero, MonthDots } from './MonthDots';
 import { Bar, Button, Empty, Section, Sheet, Tile } from '../ui/components';
-import { classifier, dayMarker, MARK_LABEL, restStatus, weekSummary } from '../logic/days';
+import { classifier, dayMarker, MARK_LABEL, restStatus, setDayMark, weekSummary } from '../logic/days';
 import { isActive, progress } from '../logic/habits';
 import { addDays, fmtLong } from '../logic/dates';
 import { useEffect, useState } from 'react';
@@ -28,6 +28,7 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
   const done = daily.filter((h) => progress(data, h, today).done).length;
   const message = MESSAGES[Math.floor(Date.parse(today) / 86400000) % MESSAGES.length];
   const marked = data.restMarks.includes(today);
+  const sick = (data.sickDays ?? []).includes(today);
 
   return (
     <>
@@ -53,7 +54,7 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
             {!todays.length && (
               <div className="flex items-center gap-3 border-b border-line py-3">
                 <Tile><Moon size={19} strokeWidth={1.75} /></Tile>
-                <p className="text-[15px]">{type === 'complete' ? 'Kompletter Restday' : type === 'active' ? 'Aktiver Restday (aus deinen Gewohnheiten)' : <span className="text-muted">Noch nichts eingetragen</span>}</p>
+                <p className="text-[15px]">{type === 'sick' ? 'Krank – gute Besserung' : type === 'complete' ? 'Kompletter Restday' : type === 'active' ? 'Aktiver Restday (aus deinen Gewohnheiten)' : <span className="text-muted">Noch nichts eingetragen</span>}</p>
               </div>
             )}
             {draft && (
@@ -65,9 +66,10 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
             )}
             <div className="flex flex-wrap gap-2 pt-3">
               <Button variant="primary" className="flex-1" onClick={() => log({})}><Plus size={18} />Eintragen</Button>
-              {!todays.length && (marked
-                ? <Button className="flex-1" onClick={() => update((d) => ({ ...d, restMarks: d.restMarks.filter((k) => k !== today) }))}>Ruhetag aufheben</Button>
-                : type !== 'active' && <Button className="flex-1" onClick={() => update((d) => ({ ...d, restMarks: [...d.restMarks, today] }))}>Ruhetag markieren</Button>)}
+              {!todays.length && !sick && (marked
+                ? <Button className="flex-1" onClick={() => update((d) => setDayMark(d, today, null))}>Ruhetag aufheben</Button>
+                : type !== 'active' && <Button className="flex-1" onClick={() => update((d) => setDayMark(d, today, 'rest'))}>Ruhetag markieren</Button>)}
+              {type !== 'training' && <Button className="flex-1" aria-pressed={sick} onClick={() => update((d) => setDayMark(d, today, sick ? null : 'sick'))}><span className="size-3 rounded-full bg-sick" />{sick ? 'Wieder gesund' : 'Krank'}</Button>}
             </div>
           </Section>
 
@@ -103,13 +105,15 @@ export function DaySheet({ date, onClose, log }: { date: string; onClose: () => 
   const acts = data.sessions.filter((s) => s.date === date);
   const type = classifier(data, today)(date);
   const marked = data.restMarks.includes(date);
+  const sick = (data.sickDays ?? []).includes(date);
   return (
     <Sheet title={fmtLong(date)} onClose={onClose} footer={<Button variant="primary" className="flex-1" onClick={() => log({ date })}><Plus size={18} />Eintragen</Button>}>
       <p className="text-[14px] text-muted">{MARK_LABEL[dayMarker(data, today)(date)]}</p>
       {acts.map((s) => <SessionRow key={s.id} s={s} onClick={() => log({ session: s })} />)}
-      {!acts.length && date < addDays(today, 1) && type !== 'active' && (marked
-        ? <Button className="mt-3" onClick={() => update((d) => ({ ...d, restMarks: d.restMarks.filter((k) => k !== date) }))}>Ruhetag aufheben</Button>
-        : type !== 'complete' && <Button className="mt-3" onClick={() => update((d) => ({ ...d, restMarks: [...d.restMarks, date] }))}>Als kompletten Restday markieren</Button>)}
+      {!acts.length && date < addDays(today, 1) && type !== 'active' && !sick && (marked
+        ? <Button className="mt-3" onClick={() => update((d) => setDayMark(d, date, null))}>Ruhetag aufheben</Button>
+        : type !== 'complete' && <Button className="mt-3" onClick={() => update((d) => setDayMark(d, date, 'rest'))}>Als kompletten Restday markieren</Button>)}
+      {date <= today && type !== 'training' && <Button className="mt-3 w-full" aria-pressed={sick} onClick={() => update((d) => setDayMark(d, date, sick ? null : 'sick'))}><span className="size-3 rounded-full bg-sick" />{sick ? 'Krank aufheben' : 'Als krank markieren'}</Button>}
     </Sheet>
   );
 }

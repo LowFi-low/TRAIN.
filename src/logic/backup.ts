@@ -29,6 +29,7 @@ const shapes: Record<string, Check> = {
   tasks: opt(arr(obj({ id, title: id, icon: str, time: (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(v), duration: opt(pos), date: isDateKey, until: opt(isDateKey), repeat: oneOf('none', 'daily', 'weekly'), done: arr(isDateKey) }))),
   records: arr(obj({ habitId: id, date: isDateKey, value: num })),
   restMarks: arr(isDateKey),
+  sickDays: opt(arr(isDateKey)),
   measurements: arr(obj({ id, date: isDateKey, kg: pos })),
   mappings: arr(obj({ from: isDateKey, map: (m) => !!m && typeof m === 'object' && Object.values(m).every(str) }), 1),
   weeklyTargets: arr(obj({ from: isDateKey, value: (v) => Number.isInteger(v) && v >= 1 && v <= 7 }), 1),

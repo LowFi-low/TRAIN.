@@ -222,7 +222,7 @@ function Week({ start }: { start: string }) {
       </button>
       {open && (
         <div className="pb-4">
-          <p className="mb-2 text-[13px] text-muted">{s.active} × aktive Ruhe · {s.complete} × komplette Ruhe</p>
+          <p className="mb-2 text-[13px] text-muted">{s.active} × aktive Ruhe · {s.complete} × komplette Ruhe{s.sick ? ` · ${s.sick} × krank` : ''}</p>
           {rows.map(([name, value]) => <p key={name} className="flex justify-between gap-3 py-1 text-[14px]"><span className="truncate">{name}</span><span className="shrink-0 text-muted">{value}</span></p>)}
         </div>
       )}

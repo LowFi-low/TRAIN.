@@ -13,7 +13,7 @@ Updates immer an **dieselbe Adresse** hochladen, dann bleiben die Daten erhalten
 
 ## Kalender
 Schwarz = Training, Grün = Mobility / Flexibilität / aktive Erholung, halb und halb = beides,
-grau = kompletter Restday, nur Umriss = nichts erfasst bzw. Zukunft.
+Rosé = krank, grau = kompletter Restday, nur Umriss = nichts erfasst bzw. Zukunft.
 
 ## Entwickeln
     npm install
