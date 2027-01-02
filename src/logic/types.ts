@@ -52,5 +52,6 @@ export interface AppData {
   targetWeight: number;
   tasks?: Task[];
   sickDays?: DateKey[];
+  diary?: { date: DateKey; text: string }[];
   lastExport?: DateKey;
 }

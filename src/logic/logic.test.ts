@@ -1,3 +1,4 @@
+import { appendSpoken, entryFor, setEntry } from './diary';
 import { occursOn, removeFrom, saveTask, tasksOn, toggleDone } from './plan';
 import type { Task } from './types';
 import { describe, expect, it } from 'vitest';
@@ -142,5 +143,15 @@ describe('sick days', () => {
     expect(weekSummary(d, day(3), day(3))).toMatchObject({ sick: 1, complete: 2, done: 1 });
     expect(parseBackup(JSON.stringify(d)).ok).toBe(true);
     expect(classifier(setDayMark(d, day(3), null), day(4))(day(3))).toBe('complete');
+  });
+});
+
+describe('diary', () => {
+  it('keeps one entry per day, appends speech and survives a backup', () => {
+    let d = setEntry(data(), day(0), 'Guter Tag.');
+    d = setEntry(d, day(0), appendSpoken(entryFor(d, day(0)), ' Danach Sauna. '));
+    expect([d.diary!.length, entryFor(d, day(0))]).toEqual([1, 'Guter Tag. Danach Sauna.']);
+    expect(parseBackup(JSON.stringify(d)).ok).toBe(true);
+    expect(setEntry(d, day(0), '  ').diary).toEqual([]);
   });
 });

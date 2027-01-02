@@ -30,6 +30,7 @@ const shapes: Record<string, Check> = {
   records: arr(obj({ habitId: id, date: isDateKey, value: num })),
   restMarks: arr(isDateKey),
   sickDays: opt(arr(isDateKey)),
+  diary: opt(arr(obj({ date: isDateKey, text: str }))),
   measurements: arr(obj({ id, date: isDateKey, kg: pos })),
   mappings: arr(obj({ from: isDateKey, map: (m) => !!m && typeof m === 'object' && Object.values(m).every(str) }), 1),
   weeklyTargets: arr(obj({ from: isDateKey, value: (v) => Number.isInteger(v) && v >= 1 && v <= 7 }), 1),

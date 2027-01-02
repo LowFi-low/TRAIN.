@@ -1,5 +1,6 @@
 import { ChevronRight, Moon, Plus, Sunrise } from 'lucide-react';
 import { useStore } from '../state/store';
+import { Diary } from './Diary';
 import { Timeline } from './Timeline';
 import { DateHero, MonthDots } from './MonthDots';
 import { Bar, Button, Empty, Section, Sheet, Tile } from '../ui/components';
@@ -46,6 +47,7 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
       )}
 
       <Timeline />
+      <Diary />
 
       <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2">
         <div>
