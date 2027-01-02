@@ -2,7 +2,7 @@ import { ChevronRight, Moon, Plus, Sunrise } from 'lucide-react';
 import { useStore } from '../state/store';
 import { Diary } from './Diary';
 import { Timeline } from './Timeline';
-import { DateHero, MonthDots } from './MonthDots';
+import { DateHero, DotLegend, MonthDots } from './MonthDots';
 import { Bar, Button, Empty, Section, Sheet, Tile } from '../ui/components';
 import { classifier, dayMarker, MARK_LABEL, restStatus, setDayMark, weekSummary } from '../logic/days';
 import { isActive, progress } from '../logic/habits';
@@ -34,7 +34,15 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
   return (
     <>
       <DateHero message={message} />
-      <MonthDots onDay={setDay} />
+      <div className="mb-8 max-w-xl">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="min-w-0">
+            <MonthDots onDay={setDay} />
+            <div className="mt-3"><DotLegend /></div>
+          </div>
+          <Diary date={today} />
+        </div>
+      </div>
 
       {rest.remind && (
         <div role="status" className="mb-8 flex gap-3 rounded-2xl border border-sage/35 bg-sage/8 p-4">
@@ -47,7 +55,6 @@ export function Today({ log }: { log: (r: FormRequest) => void }) {
       )}
 
       <Timeline />
-      <Diary />
 
       <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2">
         <div>
@@ -110,6 +117,7 @@ export function DaySheet({ date, onClose, log }: { date: string; onClose: () => 
   const sick = (data.sickDays ?? []).includes(date);
   return (
     <Sheet title={fmtLong(date)} onClose={onClose} footer={<Button variant="primary" className="flex-1" onClick={() => log({ date })}><Plus size={18} />Eintragen</Button>}>
+      {date < today && <div className="mb-4 flex h-48 flex-col"><Diary date={date} /></div>}
       <p className="text-[14px] text-muted">{MARK_LABEL[dayMarker(data, today)(date)]}</p>
       {acts.map((s) => <SessionRow key={s.id} s={s} onClick={() => log({ session: s })} />)}
       {!acts.length && date < addDays(today, 1) && type !== 'active' && !sick && (marked
