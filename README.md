@@ -1,4 +1,4 @@
-# TRAIN.
+# HABIT.
 
 Beständigkeit vor Intensität. Persönliches Trainingstagebuch und Habit-Tracker, läuft komplett im Browser.
 

@@ -32,7 +32,7 @@ export default function App() {
   return (
     <div className="min-h-dvh md:pl-52">
       <nav aria-label="Hauptmenü" className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-52 md:border-r md:border-t-0 md:px-3 md:pt-8">
-        <p className="hidden px-3 pb-8 text-[19px] font-bold tracking-tight md:block">TRAIN.</p>
+        <p className="hidden px-3 pb-8 text-[19px] font-bold tracking-tight md:block">HABIT.</p>
         <ul className="flex md:flex-col md:gap-1">
           {NAV.map(([id, label, Icon]) => (
             <li key={id} className="flex-1">
@@ -47,7 +47,7 @@ export default function App() {
 
       <div className="mx-auto max-w-5xl px-5 pb-28 pt-[max(12px,env(safe-area-inset-top))] sm:px-8 md:pb-16 md:pt-6">
         <div className="mb-2 flex min-h-11 items-center justify-between">
-          <p className="text-[15px] font-bold tracking-tight md:invisible">TRAIN.</p>
+          <p className="text-[15px] font-bold tracking-tight md:invisible">HABIT.</p>
           <IconButton label="Einstellungen" onClick={() => go('options')} className={page === 'options' ? 'bg-tile !text-ink' : ''}><SettingsIcon size={20} strokeWidth={1.75} /></IconButton>
         </div>
         {import.meta.env.VITE_SINGLE && <p className="mb-4 text-[12px] text-muted">Vorschau zum Ausprobieren. Für echte Einträge die gehostete App installieren; per Export und Import ziehen deine Daten um.</p>}

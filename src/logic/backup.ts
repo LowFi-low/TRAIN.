@@ -38,9 +38,9 @@ const shapes: Record<string, Check> = {
 };
 
 export function validate(x: unknown): { ok: true; data: AppData } | { ok: false; error: string } {
-  if (!x || typeof x !== 'object') return { ok: false, error: 'Das ist kein TRAIN.-Backup.' };
+  if (!x || typeof x !== 'object') return { ok: false, error: 'Das ist kein HABIT.-Backup.' };
   const o = x as any;
-  if (o.version !== 1) return { ok: false, error: 'Diese Datei ist kein TRAIN.-Backup oder stammt aus einer neueren Version.' };
+  if (o.version !== 1) return { ok: false, error: 'Diese Datei ist kein HABIT.-Backup oder stammt aus einer neueren Version.' };
   for (const [key, check] of Object.entries(shapes))
     if (!check(o[key])) return { ok: false, error: `Das Backup ist beschädigt: „${key}“ fehlt oder ist ungültig.` };
   const exercises = new Set(o.exercises.map((e: any) => e.id));

@@ -15,7 +15,7 @@ tags=[]
 # (css width, css height, pixel ratio) of current iPhones
 for w,h,r in [(320,568,2),(375,667,2),(414,896,2),(375,812,3),(390,844,3),(393,852,3),(402,874,3),(420,912,3),(428,926,3),(430,932,3),(440,956,3),(414,896,3)]:
     W,H=w*r,h*r; im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
-    d.text((W/2,H/2),'TRAIN.',font=ImageFont.truetype(font_path,int(34*r)),fill=INK,anchor='mm')
+    d.text((W/2,H/2),'HABIT.',font=ImageFont.truetype(font_path,int(34*r)),fill=INK,anchor='mm')
     im.save(f'public/splash/splash-{W}x{H}.png',optimize=True)
     tags.append(f'    <link rel="apple-touch-startup-image" media="(device-width: {w}px) and (device-height: {h}px) and (-webkit-device-pixel-ratio: {r}) and (orientation: portrait)" href="./splash/splash-{W}x{H}.png" />')
 open('index.html','w').write(f'''<!doctype html>
@@ -26,9 +26,9 @@ open('index.html','w').write(f'''<!doctype html>
     <meta name="theme-color" content="#F8F8F6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="TRAIN." />
+    <meta name="apple-mobile-web-app-title" content="HABIT." />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <title>TRAIN.</title>
+    <title>HABIT.</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/favicon.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />

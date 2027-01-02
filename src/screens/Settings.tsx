@@ -22,7 +22,7 @@ export function Settings({ manageHabits }: { manageHabits: () => void }) {
   const map = mappingAt(data, today);
 
   async function exportData() {
-    const filename = `train-backup-${today}.json`;
+    const filename = `habit-backup-${today}.json`;
     const json = JSON.stringify({ ...data, lastExport: today }, null, 2);
     const host = (window as any).claude;
     try {
